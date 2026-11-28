@@ -249,6 +249,8 @@ reliable evidence of what the engine actually did.
 
 ---
 
+---
+
 ## Part 3 (NEW): Gemma 4 26B-A4B on the same 6 GB RTX 2060
 
 `--family gemma4` runs Gemma 4 26B-A4B on the same engine. Tested on the exact
@@ -362,3 +364,20 @@ larger vram-reserve — all measured slower.
 PCIe expert transfer is 10.8 GB/s once the OS file cache is warm (2.9 GB/s on
 the very first cold run). 16K prompt: decode 42 tok/s as the KV grows and
 evicts experts — still fully usable. 128K is now the recommended context.
+### UPDATE 3 (2026-11-28): Qwen at 256K — the native limit, still 55-59 tok/s!
+`--max-context 262144` is the model's native window (no YaRN needed). The
+same winning config works unchanged: `int8 KV (default) + --vram-reserve-mib
+120 + --tail-skip 6 + STRATA_POLY_MIRROR=1 + vision`. No speed penalty:
+
+| context | short chat warm | longest prompt tested | prefill |
+|---|---|---|---|
+| 32K | 50 tok/s | 25K tokens = OVERFLOW | — |
+| 64K | 55-60 | — | — |
+| 128K | 58-60 | 25K tokens | 769 tok/s |
+| **256K** | **55-59** | **50,424 tokens** | **705 tok/s** |
+
+50K-token prompt: 71.5 s cold, answer correct. Ask again: `cache_n=50423`
+(all 50K tokens served from conversation cache), 5.8 s, 35 tok/s. Experts
+stay at 1413/10496 in VRAM (2.5 GiB); PCIe 10.8 GB/s with a warm file cache.
+256K is the final recommended context — an entire codebase or book fits,
+and repeated agent turns over it are near-instant.
