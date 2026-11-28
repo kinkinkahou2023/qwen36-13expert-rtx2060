@@ -247,6 +247,8 @@ reliable evidence of what the engine actually did.
 
 ---
 
+---
+
 ## Part 3 (NEW): Gemma 4 26B-A4B on the same 6 GB RTX 2060
 
 `--family gemma4` runs Gemma 4 26B-A4B on the same engine. Tested on the exact
@@ -321,3 +323,42 @@ draft file needed. Same optimizations apply: `STRATA_POLY_MIRROR=1` and
 
 Final line-up: port 8080 Qwen3.6 golden (50 tok/s), 8081 Gemma Q2 (40),
 8082 Gemma Q4 (30), 8083 Groot 19B (48). Desktop `切换模型.bat` options 1-4.
+### UPDATE (2026-11-28): all four models moved to 64K context
+32K could not hold an agent system prompt + tools + history, so all four
+models were moved to `--max-context 65536` (with vision kept ON). Speed did
+NOT drop — with conversation-cache warm-up (cache=24-31) 64K is equal or
+faster than 32K:
+
+| Model | 32K | 64K (warm) |
+|---|---|---|
+| Qwen3.6 golden | 50 tok/s | **55-60 tok/s** |
+| Groot 19B | 46-52 | 47-50 |
+| Gemma Q2 | 40 | 42 |
+| Gemma Q4 | 30-34 | 34 |
+
+Winning 64K tuning (Qwen, measured 5 runs each; `STRATA_POLY_MIRROR=1`,
+int8 KV default, `--vram-reserve-mib 120`, `--tail-skip 6`):
+- vram-reserve 120: 54.7 median ✅
+- vram-reserve 512: 43.9
+- kv q8_0: ~25 ❌
+- kv-resident: ~35 ❌
+- no tail-skip: 48.7
+
+Vision encoders stay on CPU (gpu:false) and do not reduce decode speed.
+All four models pass an image test (red background + "HELLO VISION TEST").
+### UPDATE 2 (2026-11-28): Qwen moved to 128K context — faster than 64K!
+Tested all four KV/vram combinations at 131072 tokens. Winner is again the
+simplest config: `int8 KV (default) + --vram-reserve-mib 120 + --tail-skip 6
++ STRATA_POLY_MIRROR=1 + vision`. Do NOT add `--kv q8_0`, `--kv-resident`, or
+larger vram-reserve — all measured slower.
+
+| context | short chat (warm) | 16K prompt prefill | agent system prompt |
+|---|---|---|---|
+| 32K | 50 tok/s | — | does not fit |
+| 64K | 55-60 | — | fits |
+| **128K** | **58-60** | **765-795 tok/s** | fits easily |
+
+128K load takes ~300 s cold (pinned expert arena 16.3 GiB) but only ~6 s warm.
+PCIe expert transfer is 10.8 GB/s once the OS file cache is warm (2.9 GB/s on
+the very first cold run). 16K prompt: decode 42 tok/s as the KV grows and
+evicts experts — still fully usable. 128K is now the recommended context.
