@@ -1,0 +1,66 @@
+# MEMORY.md — 跨 Agent 永久记忆（唤醒文件）
+
+> 任何 agent（Pi / Codex / OpenCode）新会话开始，读这个文件即可接管。
+> 唤醒口令：对 agent 说 **"读 MEMORY.md 接管项目"**。
+> 位置：`C:\Users\G\Documents\Default Project\MEMORY.md`
+
+## 0. 项目核心
+在 **6GB RTX 2060** 上跑 35B 级大模型：**256K 原生上下文 + 55 tok/s + 视觉**。仓库 0 star 待推广。
+- 仓库：https://github.com/kinkinkahou2023/qwen36-13expert-rtx2060
+- 硬件：RTX 2060 6GB / Xeon E5-2697 v2（无 AVX2）/ 64GB RAM / driver 576
+- 引擎：PolyStrata `strata-poly`，CUDA 12.9 本机为 sm_75 编译
+
+## 1. 四模型（全部 256K 上下文 + 视觉 + key `sk-gemma-local`）
+| 选项 | 模型 | 端口 | 任务 | 启动脚本 | decode | 专家显存 |
+|---|---|---|---|---|---|---|
+| 1 | Qwen3.6-35B-A3B Heretic Q4_K_M ★ | 8080 | poly_qwen36 | E:\tools\start_poly8080.bat | 55-59 | 1413/10496 |
+| 2 | Gemma 4 26B UD-Q2_K_XL | 8081 | gemma_q2 | run-gemma4-...q2_k_xl.bat | 42-44 | 717/3840 |
+| 3 | Gemma 4 26B UD-Q4_K_M | 8082 | gemma_q4 | run-gemma4-...q4_k_m.bat | 32 | 227/3840 |
+| 4 | Groot 19B-A3B Q4_K_M（开机自启） | 8083 | poly_groot | run-groot-q4_k_m.bat | 46-48 | 1129/5248 |
+
+- 切换：桌面 `切换模型.bat` 选 1/2/3/4/5，或服务器 `E:\tools\switch_model.bat {qwen|q2|q4|groot}`
+- 纯手动控制，无守护；开机只自动起 Groot；4 端口防火墙已放行
+- 聊天页：`http://10.0.0.14:8080/`（换端口对应其他模型）
+
+## 2. ★ 黄金配置（别乱"优化"，替代方案都实测更慢）
+- `--max-context 262144`（原生上限，无需 YaRN）
+- `--vram-reserve-mib 120`（512 中位 43.9 vs 120 的 54.7）
+- KV = 默认 **int8**；禁用 `--kv q8_0`(~25)、`int8k`(慢)、`--kv-resident`(~35)
+- `STRATA_POLY_MIRROR=1`（启动脚本里，CPU 专家 pinned，10.8GB/s vs 2.9GB/s）
+- Qwen 专属 `--tail-skip 6`（去掉掉到 48.7）
+- `--conversation-cache-mib auto`（8192MiB，最多 4 对话）
+- 视觉全开：`vision`={exe:strata-vision.exe, mmproj:对应, gpu:false, max_tokens:8192, threads:8}
+- **绝不发** `temperature`/`top_p`/`top_k`（关掉 MTP 速度减半）
+- 50K prompt：71.5s 冷，再问 5.8s（cache_n=50423 全命中）
+
+## 3. 模型 ID / 客户端配置
+- Qwen: `qwen3.6-35b-a3b-uncensored-heretic-native-mtp-preserved-q4_k_m`（旧 `qwen3.6-35b-a3b-heretic-q4_k_m` 已失效 model_not_found）
+- Gemma Q2: `gemma-4-26b-a4b-it-ud-q2_k_xl`；Q4: `gemma-4-26b-a4b-it-ud-q4_k_m`；Groot: `groot-19b-a3b-261023-q4_k_m`
+- Codex `~/.codex/config.toml` + OpenCode `service.json` key = `sk-gemma-local`（错 key = HTTP 401）
+- 本项目 `opencode.json` 是项目级覆盖，刷新脚本只改全局 → 模型显示旧时先查它
+- 旧会话固化 model id 在 `~/.local/share/opencode/opencode.db`；无损续写用 `/fork`（自动压缩已关）
+- API: `http://10.0.0.14:<port>/v1`，网页: `http://10.0.0.14:<port>/`
+
+## 4. SSH 访问服务器
+```
+plink: C:\Users\G\QwenTools\plink.exe
+hostkey: SHA256:76pIvjrRr/s8bE8JtICMzqX4UenmADnaHuWJDC7098w
+pw: g, user: G@10.0.0.14
+模板: & $plink -ssh -batch -pw g -hostkey $hk G@10.0.0.14 "cmd /c <命令>"
+```
+⚠️ 复杂命令写成 .bat 传服务器执行（plink 会拆 `&` 和 `%`）；本机无 Python/Git，有 Node（`C:\Users\G\AppData\Local\node-runtime\node-v22.23.5-win-x64\node.exe`）和 7z；服务器有 Python（`D:\StrataDeploy\control\python\python.exe`）。
+
+## 5. 一键安装包 / 分享
+- `installer/install-2060.bat`（推荐）+ `install-any-nvidia.bat`：检测环境 → 选我们验证的 Heretic Q4_K_M（不下官方 23GB）→ 下载 PolyStrata → 7z 组装 CUDA 12.9 → 本地编译 → 0.0.0.0:8080 + key → 计划任务
+- `installer/switch_model.bat`：四模型服务器端切换；`installer/README.md`：说明
+- GGUF 不进 Git（21.8/9.8/15.8/11.6GB），脚本引导用户放置/下载
+- 仓库 README 已推并验证，含全部实测日志和 32K→256K 全过程
+
+## 6. 历史 / 回退
+- 桌面：`黄金参数-256K终极版.md`（权威调优）、`64K调优结果.md`、`128K试验记录.md`、`配置快照-改64K前.md`
+- 服务器配置备份：`*.bak-128k-golden`、`*.bak-64k-golden`、`*.bak-32k-final`
+- 调优史：32K(50) → 64K(55-60) → 128K(58-60) → 256K(55-59)，全部零成本；KV/vram/context 实验已穷尽，别重做
+
+## 7. 待办
+- 仓库 0 star，需推广（README 营销头部已更新上线；r/LocalLLaMA、HN、中文社区待发）
+- 推 Git 需要新 token（每次推完撤销）；Gist 之前 404 是 token 没勾 gist 权限
