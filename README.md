@@ -1,13 +1,22 @@
-# Qwen3.6-35B-A3B Heretic Q4_K_M on RTX 2060 6GB — 13-expert sweet spot + PolyStrata conversation cache
+# 🔥 6GB RTX 2060 跑 35B 大模型 @ 55 tok/s + 256K 上下文 + 视觉
 
-Verified 2026-11-26. Reproducible recipe for running
-`Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-Q4_K_M.gguf` on a
-6 GB RTX 2060 with a CPU lacking AVX2 (Xeon E5-2697 v2).
+[![stars](https://img.shields.io/github/stars/kinkinkahou2023/qwen36-13expert-rtx2060?style=for-the-badge)](https://github.com/kinkinkahou2023/qwen36-13expert-rtx2060/stargazers)
+[![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](https://github.com/kinkinkahou2023/qwen36-13expert-rtx2060)
 
-**Two engine paths are documented:**
-1. **Legacy Strata qwen35moe path** — 13 experts/layer, 30-40 tok/s decode, but only a 512-token prefix cache (Codex first-token latency stays high).
-2. **PolyStrata `strata-poly` path (NEW, recommended)** — conversation cache up to 8192 MiB, 99.99% cached on repeated 15K token prompts, 30.9x speedup, 678 tok/s prefill, 50 tok/s decode, 4-second load.
+> **"这张 2019 年的 6GB 游戏卡，跑 35B 大模型、256K 上下文、55 tok/s、还能看图——二手 2060 要涨价了。"**
 
+Verified 2026-11-28 on **RTX 2060 6GB + Xeon E5-2697 v2 (no AVX2) + 64GB RAM**.
+
+| 模型 | 上下文 | 速度 | 视觉 |
+|---|---|---|---|
+| **Qwen3.6-35B-A3B Heretic Q4_K_M** | **256K 原生** | **55-59 tok/s** | ✅ |
+| Groot 19B-A3B | 256K | 46-48 tok/s | ✅ |
+| Gemma 4 26B Q2_K_XL | 256K | 42-44 tok/s | ✅ |
+| Gemma 4 26B Q4_K_M | 256K | 32 tok/s | ✅ |
+
+**会话缓存核数据**：50,424 token 的超长 prompt 冷处理 71.5s；同样内容再问 → **5.8 秒，50423/50424 tokens 全部命中缓存**。
+
+**零成本一键安装包**（小白无脑）：`installer/install-2060.bat`。
 
 ---
 
