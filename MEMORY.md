@@ -3,6 +3,8 @@
 > 任何 agent（Pi / Codex / OpenCode）新会话开始，读这个文件即可接管。
 > 唤醒口令：对 agent 说 **"读 MEMORY.md 接管项目"**。
 > 位置：`C:\Users\G\Documents\Default Project\MEMORY.md`
+> 在线版：https://gist.github.com/kinkinkahou2023/2ff47dcc27ec0c68463ab8a1bba745de
+> 仓库版：https://github.com/kinkinkahou2023/qwen36-13expert-rtx2060/blob/main/MEMORY.md
 
 ## 0. 项目核心
 在 **6GB RTX 2060** 上跑 35B 级大模型：**256K 原生上下文 + 55 tok/s + 视觉**。仓库 0 star 待推广。
