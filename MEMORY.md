@@ -63,6 +63,15 @@ pw: g, user: G@10.0.0.14
 - 服务器配置备份：`*.bak-128k-golden`、`*.bak-64k-golden`、`*.bak-32k-final`
 - 调优史：32K(50) → 64K(55-60) → 128K(58-60) → 256K(55-59)，全部零成本；KV/vram/context 实验已穷尽，别重做
 
-## 7. 待办
+## 7. 跨 Agent 记忆操作（当前会话 2026-11-28 新增）
+- **token 落盘**：`C:\Users\G\.config\opencode\gh_token.txt`（明文，读它，别打印），有 `public_repo` + `gist` 权限，目前有效
+- **拉取脚本**：`C:\Users\G\Documents\Default Project\pull_memory.js`（双击 `桌面\读MEMORY.bat`）→ 从 Git 拉 MEMORY.md 覆盖本地
+- **推送脚本**：`C:\Users\G\Documents\Default Project\push_memory.js` → 更新后推回 Git
+- **唤醒**：任何 agent 新会话说"读 MEMORY.md" → 跑 pull_memory.js 并遵循内容；改配置后更新 MEMORY.md + 跑 push_memory.js
+- **AGENTS.md**：当前只写"读 MEMORY.md"引导 + Git 读写代码（3-38 行），系统提示词开销由你手动控制（CC Switch 插四要素：Git 地址/token/MEMORY.md/命令解释）
+- **Gist**：https://gist.github.com/kinkinkahou2023/2ff47dcc27ec0c68463ab8a1bba745de
+- **多会话归档**：`memory/INDEX.md` 已建（时间线），归档整理暂停中（本机无 Python，需用 Node 重写脚本）
+
+## 8. 待办
 - 仓库 0 star，需推广（README 营销头部已更新上线；r/LocalLLaMA、HN、中文社区待发）
-- 推 Git 需要新 token（每次推完撤销）；Gist 之前 404 是 token 没勾 gist 权限
+- token 目前有效（未撤销），用完可撤销；下次推需重新生成
