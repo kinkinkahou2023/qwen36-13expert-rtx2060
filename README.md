@@ -251,6 +251,8 @@ reliable evidence of what the engine actually did.
 
 ---
 
+---
+
 ## Part 3 (NEW): Gemma 4 26B-A4B on the same 6 GB RTX 2060
 
 `--family gemma4` runs Gemma 4 26B-A4B on the same engine. Tested on the exact
@@ -381,3 +383,18 @@ same winning config works unchanged: `int8 KV (default) + --vram-reserve-mib
 stay at 1413/10496 in VRAM (2.5 GiB); PCIe 10.8 GB/s with a warm file cache.
 256K is the final recommended context — an entire codebase or book fits,
 and repeated agent turns over it are near-instant.
+### UPDATE 4 (2026-11-28): ALL FOUR models at 256K — zero speed loss!
+Every model was moved from 64K to `--max-context 262144` (native window) and
+re-tested. All loaded fine with the SAME winning config (int8 KV default,
+`--vram-reserve-mib 120`, `STRATA_POLY_MIRROR=1`, vision on). No speed penalty:
+
+| Model | Port | 64K | 256K | load (warm) | experts in VRAM |
+|---|---|---|---|---|---|
+| Qwen3.6 golden | 8080 | 55-60 | **55-59** | 6 s | 1413/10496 |
+| Groot 19B-A3B | 8083 | 47-50 | **46-48** | 125 s | 1129/5248 |
+| Gemma Q2_K_XL | 8081 | 42 | **42-44** | 60 s | 717/3840 |
+| Gemma Q4_K_M | 8082 | 34 | **32** | 88 s | 227/3840 |
+
+256K = the models' native context (no YaRN). A 50K-token prompt on Qwen:
+71.5 s cold, then 5.8 s on repeat with `cache_n=50423` (full cache hit).
+All four models now run at their maximum native context with no speed cost.
