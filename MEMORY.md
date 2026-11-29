@@ -72,6 +72,13 @@ pw: g, user: G@10.0.0.14
 - **Gist**：https://gist.github.com/kinkinkahou2023/2ff47dcc27ec0c68463ab8a1bba745de
 - **多会话归档**：`memory/INDEX.md` 已建（时间线），归档整理暂停中（本机无 Python，需用 Node 重写脚本）
 
-## 8. 待办
+## 8. 稳定性故障根因（2026-11-30 新增）
+- **现象**：客户端传来 `max_tokens≈200000` 且无显式 budget → 服务端自动推导 `budget = max_tokens − max(512, max_tokens//4)`（server.py L6683）≈15万 token 思考预算 → 模型空转 thinking 20-40 分钟、无答案，日志 `budget 153093 (max 204123)`，23-26 tok/s → 表现为"卡死/重复生成"
+- **回归点**：旧 profile `qwen36-heretic-13exp-clean.json` 有 `reasoning_budget_tokens: 1024`，当前 PolyStrata config 没有 → 加回该键（值1024）即可修复，不动 MTP/TailSkip/Cache/KV
+- **修复**：config 加 `"reasoning_budget_tokens": 1024`（需重启）或客户端每请求发该字段 / 服务端 POST /settings 热设置（免重启）
+- **实测排除**：MTP(draft 86-100%)、Conversation Cache、Tail Skip 6、CUDA/MoE 均非故障源；50轮压力 50/50 通过、52.5 tok/s、rep=0；强制12K生成 83.7 tok/s 无病态循环
+- 注：当前 PolyStrata 引擎下 `temperature=0` 未关闭 MTP（draft 仍88.8%），与旧 README 描述不同
+
+## 9. 待办
 - 仓库 0 star，需推广（README 营销头部已更新上线；r/LocalLLaMA、HN、中文社区待发）
 - token 目前有效（未撤销），用完可撤销；下次推需重新生成
