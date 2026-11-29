@@ -1,0 +1,53 @@
+{
+  "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-poly.exe",
+  "args": [
+    "--model",
+    "D:\\AI-Models\\gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+    "--max-context",
+    "262144",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\gemma4-gemma-4-26b-a4b-it-ud-q2_k_xl\\expert-profile.txt",
+    "--draft-model",
+    "E:\\PolyStrata-data\\models\\gemma4-gemma-4-26B-A4B-it-UD-Q2_K_XL\\mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+    "--vram-reserve-mib",
+    "120",
+    "--conversation-cache-mib",
+    "auto"
+  ],
+  "cwd": "E:\\tools\\PolyStrata-main\\terminal",
+  "tokenizer": "E:\\PolyStrata-data\\packs\\gemma4-gemma-4-26b-a4b-it-ud-q2_k_xl\\tokenizer",
+  "model_name": "gemma-4-26b-a4b-it-ud-q2_k_xl",
+  "display_name": "[2] Gemma4 26B Q2  |  8081  |  42tok/s 256K",
+  "log": "E:\\tools\\PolyStrata-main\\terminal\\strata-gemma4-gemma-4-26b-a4b-it-ud-q2_k_xl.log",
+  "lib_dirs": [
+    "E:\\tools\\cuda_fresh\\cuda_nvcc\\nvcc\\bin"
+  ],
+  "port": 8081,
+  "gpu": 0,
+  "gpus_asked": true,
+  "cuda": 12,
+  "host": "0.0.0.0",
+  "api_key": "sk-gemma-local",
+  "args_written": [
+    "--model",
+    "D:\\AI-Models\\gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+    "--max-context",
+    "32768",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\gemma4-gemma-4-26b-a4b-it-ud-q2_k_xl\\expert-profile.txt",
+    "--draft-model",
+    "E:\\PolyStrata-data\\models\\gemma4-gemma-4-26B-A4B-it-UD-Q2_K_XL\\mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+    "--conversation-cache-mib",
+    "auto"
+  ],
+  "context": 262144,
+  "vision": {
+    "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-vision.exe",
+    "mmproj": "D:\\AI-Models\\mmproj-gemma4-F16.gguf",
+    "model": "D:\\AI-Models\\gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+    "gpu": false,
+    "max_tokens": 8192,
+    "threads": 8
+  },
+  "reasoning_budget_tokens": 1024
+}
