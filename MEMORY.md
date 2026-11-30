@@ -75,7 +75,8 @@ pw: g, user: G@10.0.0.14
 ## 8. 稳定性故障根因 + 黄金备份（2026-11-30）
 - **病根（更正）**：不是"删了"，是 `setup.py --setup` 生成新配置时**天然不写** `reasoning_budget_tokens`；旧 Strata profile 有这行，换 PolyStrata 重新生成时没搬过来。客户端 `max_tokens=200000` + 无 budget → 服务端推导 15 万思考预算 → 卡死
 - **已修**：4 个 config 全加 `"reasoning_budget_tokens": 1024`（各自备份 `*.bak-20261130-prethinkfix`）
-- **★ 黄金备份在 GitHub**：`config-golden-backup/`（commit 026332f20f04）含 4 个修好的 config + 5 启动脚本 + 4 计划任务 XML + 恢复说明 README。以后 setup 重新生成配置后照它恢复/补那行
+- **★ 全量设置备份（2026-11-30）**：GitHub `config-golden-backup/full-settings-2026-11-30/`（commit 0dddbd51c45）——5 个模型全部设置：5 config（全带 tail-skip6）+ 4 启动脚本 + 5 expert-profile + 5 tokenizer（每套 5 文件含 chat_template/merges/vocab/token_type/tokenizer.json）+ 4 计划任务 XML，共 43 文件
+- **★ 黄金配置备份在 GitHub**：`config-golden-backup/`（commit 026332f20f04）含 4 个修好的 config + 5 启动脚本 + 4 计划任务 XML + 恢复说明 README。以后 setup 重新生成配置后照它恢复/补那行
 - **Web 面板切换机制**：`POST /api/models/load` 同 8080 进程内换引擎，切换时读该模型 run config → budget 改动下次切换即生效，无需重启 server
 - **实测排除**：MTP(draft 86-100%)、Conversation Cache、Tail Skip 6、CUDA/MoE 均非故障源；50轮压力 50/50 通过、52.5 tok/s、rep=0；强制12K生成 83.7 tok/s 无病态循环
 - **验证**：4 模型逐个切换 + max_tokens=200000 全 3-11s 返回正确答案、HUGE_BUDGET_LINES=0
