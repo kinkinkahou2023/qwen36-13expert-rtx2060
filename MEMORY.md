@@ -90,6 +90,8 @@ pw: g, user: G@10.0.0.14
 - 安装：`setup.py --setup --family tiel --model UD-IQ3_XXS --gguf-dir D:\AI-Models\Tiel-Coder-35B-A3B --context 32768 --vision yes --port 8084 --no-start`（port 8084 只是安装占位，实际不用；国内 ModelScope 源 peculiar-ragdoll，13.6GB，sha256 校验通过）
 - **调参后速度 49.9 tok/s**（32K=41.8 → 256K=46.2 → +tail-skip6=49.9）。配置 `strata-tiel-ud-iq3_xxs.json`：`--max-context 262144 --vram-reserve-mib 120 --tail-skip 6 --conversation-cache-mib auto`，`reasoning_budget_tokens:1024`，启动 bat 加 `STRATA_POLY_MIRROR=1`
 - 显存：2190/10496 专家在显存（2.2GiB），PCIe 11GB/s；2180+ CPU 专家 pinned 8.5GiB
+- **关于 tail-skip 6**：Groot 和 Qwen3.6 **同为 qwen35moe 架构**，实测 A/B（2000 tok 长输出）：无 tail-skip=47.1 tok/s，加 tail-skip 6=49.2 tok/s（+4.5%，答案正确）→ 已给 Groot 加上 tail-skip 6。Gemma4×2 是 gemma4 架构，作者默认不加、未测，保持不动
+- ⚠️ **重要**：`unload/load` 不重读 json 配置（服务进程缓存配置对象），只有**重启 8080 服务进程**或**先切到别的模型再切回**才让配置改动生效
 - 8084 独立实例/计划任务/启动脚本已删除，8081-8084 全部无监听，只有 8080；客户端 opencode.json 加的模型项指向 8080（已随并入改回）
 
 ## 10. 待办
