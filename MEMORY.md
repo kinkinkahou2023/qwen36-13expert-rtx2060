@@ -82,6 +82,15 @@ pw: g, user: G@10.0.0.14
 - 注1：当前 PolyStrata 引擎下 `temperature=0` 未关闭 MTP（draft 仍88.8%），与旧 README 描述不同
 - 注2：run-*.bat 用固定端口 8081/8082/8083，但 web 面板切换走 /api/models/load 同 8080，switch_model.bat 是另一套（计划任务）路径
 
-## 9. 待办
+## 9. 第 5 个模型：Tiel Coder 35B-A3B（Coder 系列，2026-11-30 新增）
+- **端口 8084**，模型 id `tiel-coder-35b-a3b-ud-iq3_xxs`，key `sk-gemma-local`
+- 这是 **3.6 系 Coder**（Ornith 1.5 的 coding 量化，`qwen35moe` 架构，和 Qwen3.6 同架构），PolyStrata 原生支持 `--family tiel`
+- ⚠️ **官方版 Qwen3-Coder-30B-A3B 是 `qwen3moe` 架构，strata-poly 不支持**（白名单无此架构），装不了。要 Coder 就用这个 Tiel Coder
+- 安装：`setup.py --setup --family tiel --model UD-IQ3_XXS --gguf-dir D:\AI-Models\Tiel-Coder-35B-A3B --context 32768 --vision yes --port 8084`（国内 ModelScope 源 peculiar-ragdoll，13.6GB + mmproj 902MB，sha256 校验通过）
+- **调参后速度 49.9 tok/s**（32K=41.8 → 256K=46.2 → +tail-skip6=49.9）。配置 `strata-tiel-ud-iq3_xxs.json`：`--max-context 262144 --vram-reserve-mib 120 --tail-skip 6 --conversation-cache-mib auto`，`reasoning_budget_tokens:1024`，启动 bat 加 `STRATA_POLY_MIRROR=1`
+- 显存：2190/10496 专家在显存（2.2GiB），PCIe 11GB/s；2180+ CPU 专家 pinned 8.5GiB
+- 计划任务 `tiel_serve` 启动；客户端 opencode.json 已加该模型
+
+## 10. 待办
 - 仓库 0 star，需推广（README 营销头部已更新上线；r/LocalLLaMA、HN、中文社区待发）
 - token 目前有效（未撤销），用完可撤销；下次推需重新生成
