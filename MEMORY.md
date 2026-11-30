@@ -88,7 +88,8 @@ pw: g, user: G@10.0.0.14
 - 模型 id `tiel-coder-35b-a3b-ud-iq3_xxs`，key `sk-gemma-local`
 - 这是 **3.6 系 Coder**（Ornith 1.5 的 coding 量化，`qwen35moe` 架构，和 Qwen3.6 同架构），PolyStrata 原生支持 `--family tiel`
 - ⚠️ **官方版 Qwen3-Coder-30B-A3B 是 `qwen3moe` 架构，strata-poly 不支持**（白名单无此架构），装不了。要 Coder 就用这个 Tiel Coder
-- 安装：`setup.py --setup --family tiel --model UD-IQ3_XXS --gguf-dir D:\AI-Models\Tiel-Coder-35B-A3B --context 32768 --vision yes --port 8084 --no-start`（port 8084 只是安装占位，实际不用；国内 ModelScope 源 peculiar-ragdoll，13.6GB，sha256 校验通过）
+- **2026-12-01 升级**：新增 UD-Q4_K_XL（22.75GB），模型 id `tiel-coder-35b-a3b-ud-q4_k_xl`，配置 `strata-tiel-ud-q4_k_xl.json`（同样黄金参数：256K/tail-skip6/vram120/budget1024），面板现 6 个模型。Q4 速度 49.0 tok/s（IQ3_XXS 49.9，基本持平，专家 1008/10496 在显存，质量更高）。两个 Tiel 版本都保留，面板可切。sha256 校验通过（22749880160 字节）
+- 安装：`setup.py --setup --family tiel --model UD-IQ3_XXS|UD-Q4_K_XL --gguf-dir D:\AI-Models\Tiel-Coder-35B-A3B ...`（port 8084 只是安装占位，实际不用；国内 ModelScope 源 peculiar-ragdoll）
 - **调参后速度 49.9 tok/s**（32K=41.8 → 256K=46.2 → +tail-skip6=49.9）。配置 `strata-tiel-ud-iq3_xxs.json`：`--max-context 262144 --vram-reserve-mib 120 --tail-skip 6 --conversation-cache-mib auto`，`reasoning_budget_tokens:1024`，启动 bat 加 `STRATA_POLY_MIRROR=1`
 - 显存：2190/10496 专家在显存（2.2GiB），PCIe 11GB/s；2180+ CPU 专家 pinned 8.5GiB
 - **关于 tail-skip 6**：对全部 5 个模型都做了严谨 A/B（2000 tok 长输出，正确答案 391），**全部有收益，已全加**：
