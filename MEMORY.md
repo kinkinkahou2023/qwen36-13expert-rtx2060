@@ -99,7 +99,9 @@ pw: g, user: G@10.0.0.14
   | Qwen/Tiel | 早就 6（黄金经验） | — | — |
 - 实测推翻了"tail-skip 只适用 qwen35moe"的推测：gemma4 架构同样受益（尽管作者默认没设）
 - ⚠️ **重要**：`unload/load` 不重读 json 配置（服务进程缓存配置对象），只有**重启 8080 服务进程**或**先切到别的模型再切回**才让配置改动生效
-- **Web UI 只有 3 个标签（监控/Requests/关于），这个版本（0.1.66）本来就不带独立 Chat 标签**；聊天通过 API/客户端或桌面"打开聊天页"快捷方式（http://127.0.0.1:8080/ 实际是监控页）
+- **Web UI 只有 monitor/requests 等标签，这个版本（0.1.66）没有网页聊天页**（app.js 里 "chat" 出现 0 次，/chat 等 URL 404）；聊天用 PolyStrata 自带的 `tools/chat.py`
+- **桌面快捷方式**：`PolyStrata-Chat-Terminal.lnk` → `E:\tools\chat8080.bat` → `python tools/chat.py --port 8080 --api-key sk-gemma-local`；支持 `/model list`、`/model switch <名>`、`/image`、`/think`、`/reset`、`/quit`。已验证能连服务列出 5 个模型
+- 桌面另有两个快捷方式：`启动模型.lnk`（启动 8080）、`PolyStrata-Chat.lnk`（打开 http://127.0.0.1:8080/ 监控页）
 - **API monitor 已开启**：`E:\tools\start_poly8080.bat` 启动参数加了 `--api-monitor`（2026-11-30），重启后 `/api/requests` 保留最近 100 条请求，Requests 标签能看到历史。备份 `start_poly8080.bat.bak-20261130-preapi`
 - **开机启动 = 官方推荐法，只有一个任务**：`poly_qwen36`（SYSTEM + Highest + **Priority=4 Normal**，官方要求这两项否则专家加载慢 20 倍），热加载 6.5s，Qwen 推理 54.8 tok/s
 - 已删光旧任务：gemma_q2 / gemma_q4 / poly_groot / poly_gemma / poly_watch / strata_driver_dl / strata_heretic / strata_inkling / dl_cuda / dl_model / dl_hauhau2（+对应下载脚本/日志），都是手工调试残留；仅剩 SpeechModelDownloadTask（Windows 系统自带，非依赖，保留）
