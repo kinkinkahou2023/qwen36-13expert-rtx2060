@@ -83,13 +83,14 @@ pw: g, user: G@10.0.0.14
 - 注2：run-*.bat 用固定端口 8081/8082/8083，但 web 面板切换走 /api/models/load 同 8080，switch_model.bat 是另一套（计划任务）路径
 
 ## 9. 第 5 个模型：Tiel Coder 35B-A3B（Coder 系列，2026-11-30 新增）
-- **端口 8084**，模型 id `tiel-coder-35b-a3b-ud-iq3_xxs`，key `sk-gemma-local`
+- **和其他模型一样走 8080 web 面板切换**（`POST /api/models/load`），没有独立端口！只用 8080；面板模型数 4→5
+- 模型 id `tiel-coder-35b-a3b-ud-iq3_xxs`，key `sk-gemma-local`
 - 这是 **3.6 系 Coder**（Ornith 1.5 的 coding 量化，`qwen35moe` 架构，和 Qwen3.6 同架构），PolyStrata 原生支持 `--family tiel`
 - ⚠️ **官方版 Qwen3-Coder-30B-A3B 是 `qwen3moe` 架构，strata-poly 不支持**（白名单无此架构），装不了。要 Coder 就用这个 Tiel Coder
-- 安装：`setup.py --setup --family tiel --model UD-IQ3_XXS --gguf-dir D:\AI-Models\Tiel-Coder-35B-A3B --context 32768 --vision yes --port 8084`（国内 ModelScope 源 peculiar-ragdoll，13.6GB + mmproj 902MB，sha256 校验通过）
+- 安装：`setup.py --setup --family tiel --model UD-IQ3_XXS --gguf-dir D:\AI-Models\Tiel-Coder-35B-A3B --context 32768 --vision yes --port 8084 --no-start`（port 8084 只是安装占位，实际不用；国内 ModelScope 源 peculiar-ragdoll，13.6GB，sha256 校验通过）
 - **调参后速度 49.9 tok/s**（32K=41.8 → 256K=46.2 → +tail-skip6=49.9）。配置 `strata-tiel-ud-iq3_xxs.json`：`--max-context 262144 --vram-reserve-mib 120 --tail-skip 6 --conversation-cache-mib auto`，`reasoning_budget_tokens:1024`，启动 bat 加 `STRATA_POLY_MIRROR=1`
 - 显存：2190/10496 专家在显存（2.2GiB），PCIe 11GB/s；2180+ CPU 专家 pinned 8.5GiB
-- 计划任务 `tiel_serve` 启动；客户端 opencode.json 已加该模型
+- 8084 独立实例/计划任务/启动脚本已删除，8081-8084 全部无监听，只有 8080；客户端 opencode.json 加的模型项指向 8080（已随并入改回）
 
 ## 10. 待办
 - 仓库 0 star，需推广（README 营销头部已更新上线；r/LocalLLaMA、HN、中文社区待发）
