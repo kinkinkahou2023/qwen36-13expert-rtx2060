@@ -1,0 +1,51 @@
+{
+  "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-poly.exe",
+  "args": [
+    "--model",
+    "D:\\AI-Models\\Tiel-Coder-35B-A3B\\Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+    "--max-context",
+    "262144",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\tiel-ud-q4_k_xl\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto",
+    "--vram-reserve-mib",
+    "120",
+    "--tail-skip",
+    "6"
+  ],
+  "cwd": "E:\\tools\\PolyStrata-main\\terminal",
+  "tokenizer": "E:\\PolyStrata-data\\packs\\tiel-ud-q4_k_xl\\tokenizer",
+  "model_name": "tiel-coder-35b-a3b-ud-q4_k_xl",
+  "display_name": "[6] Tiel Coder 35B Q4_K_XL | 8080 | Coder",
+  "log": "E:\\tools\\PolyStrata-main\\terminal\\strata-tiel-ud-q4_k_xl.log",
+  "lib_dirs": [
+    "E:\\tools\\cuda_fresh\\cuda_nvcc\\nvcc\\bin"
+  ],
+  "port": 8084,
+  "gpu": 0,
+  "gpus_asked": true,
+  "cuda": 12,
+  "host": "0.0.0.0",
+  "api_key": "sk-gemma-local",
+  "vision": {
+    "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-vision.exe",
+    "mmproj": "D:\\AI-Models\\Tiel-Coder-35B-A3B\\mmproj-BF16.gguf",
+    "model": "D:\\AI-Models\\Tiel-Coder-35B-A3B\\Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+    "gpu": false,
+    "max_tokens": 8192,
+    "threads": 8
+  },
+  "args_written": [
+    "--model",
+    "D:\\AI-Models\\Tiel-Coder-35B-A3B\\Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+    "--max-context",
+    "32768",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\tiel-ud-q4_k_xl\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto"
+  ],
+  "context": 262144,
+  "reasoning_budget_tokens": 1024
+}
