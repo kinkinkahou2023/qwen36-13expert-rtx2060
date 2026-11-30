@@ -99,7 +99,9 @@ pw: g, user: G@10.0.0.14
   | Qwen/Tiel | 早就 6（黄金经验） | — | — |
 - 实测推翻了"tail-skip 只适用 qwen35moe"的推测：gemma4 架构同样受益（尽管作者默认没设）
 - ⚠️ **重要**：`unload/load` 不重读 json 配置（服务进程缓存配置对象），只有**重启 8080 服务进程**或**先切到别的模型再切回**才让配置改动生效
-- 8084 独立实例/计划任务/启动脚本已删除，8081-8084 全部无监听，只有 8080；客户端 opencode.json 加的模型项指向 8080（已随并入改回）
+- **开机启动 = 官方推荐法，只有一个任务**：`poly_qwen36`（SYSTEM + Highest + **Priority=4 Normal**，官方要求这两项否则专家加载慢 20 倍），热加载 6.5s，Qwen 推理 54.8 tok/s
+- 已删光旧任务：gemma_q2 / gemma_q4 / poly_groot / poly_gemma / poly_watch / strata_driver_dl / strata_heretic / strata_inkling（都是手工调试残留）；8081-8084 无监听，只用 8080
+- 5 个模型都在 8080 web 面板切换，没有独立端口/独立任务
 
 ## 10. 待办
 - 仓库 0 star，需推广（README 营销头部已更新上线；r/LocalLLaMA、HN、中文社区待发）
