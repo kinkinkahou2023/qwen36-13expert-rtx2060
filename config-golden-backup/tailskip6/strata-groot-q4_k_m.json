@@ -1,0 +1,57 @@
+{
+  "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-poly.exe",
+  "args": [
+    "--model",
+    "E:\\PolyStrata-data\\groot-import\\GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
+    "--max-context",
+    "262144",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\groot-bartowski-q4_k_m\\expert-profile.txt",
+    "--vram-reserve-mib",
+    "120",
+    "--conversation-cache-mib",
+    "auto",
+    "--tail-skip",
+    "6"
+  ],
+  "cwd": "E:\\tools\\PolyStrata-main\\terminal",
+  "tokenizer": "E:\\PolyStrata-data\\packs\\groot-bartowski-q4_k_m\\tokenizer",
+  "model_name": "groot-19b-a3b-261023-q4_k_m",
+  "display_name": "[4] Groot 19B A3B  |  8083  |  47tok/s 256K",
+  "log": "E:\\tools\\PolyStrata-main\\terminal\\strata-groot-q4_k_m.log",
+  "lib_dirs": [
+    "E:\\tools\\cuda_fresh\\cuda_nvcc\\nvcc\\bin"
+  ],
+  "port": 8083,
+  "gpu": 0,
+  "gpus_asked": true,
+  "cuda": 12,
+  "host": "0.0.0.0",
+  "api_key": "sk-gemma-local",
+  "user_args": [
+    "--vram-reserve-mib",
+    "120"
+  ],
+  "args_written": [
+    "--model",
+    "E:\\PolyStrata-data\\groot-import\\GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
+    "--max-context",
+    "32768",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\groot-bartowski-q4_k_m\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto",
+    "--vram-reserve-mib",
+    "120"
+  ],
+  "vision": {
+    "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-vision.exe",
+    "mmproj": "E:\\PolyStrata-data\\groot-import\\mmproj-GrootTeam_Groot-19B-A3B-261023-f16.gguf",
+    "model": "E:\\PolyStrata-data\\groot-import\\GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
+    "gpu": false,
+    "max_tokens": 8192,
+    "threads": 8
+  },
+  "context": 262144,
+  "reasoning_budget_tokens": 1024
+}
