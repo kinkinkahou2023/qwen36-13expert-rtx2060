@@ -1,0 +1,53 @@
+{
+  "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-poly.exe",
+  "args": [
+    "--model",
+    "D:\\AI-Models\\Qwen3.6-35B-A3B-uncensored-heretic-MTP\\Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-Q4_K_M.gguf",
+    "--max-context",
+    "262144",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\qwen36-qwen3.6-35b-a3b-uncensored-heretic-native-mtp-preserved-q4_k_m\\expert-profile.txt",
+    "--tail-skip",
+    "6",
+    "--vram-reserve-mib",
+    "120",
+    "--conversation-cache-mib",
+    "auto"
+  ],
+  "cwd": "E:\\tools\\PolyStrata-main\\terminal",
+  "tokenizer": "E:\\PolyStrata-data\\packs\\qwen36-qwen3.6-35b-a3b-uncensored-heretic-native-mtp-preserved-q4_k_m\\tokenizer",
+  "model_name": "qwen3.6-35b-a3b-uncensored-heretic-native-mtp-preserved-q4_k_m",
+  "display_name": "[1] Qwen3.6 35B  |  8080  |  55tok/s 256K  |  recommended",
+  "log": "E:\\tools\\PolyStrata-main\\terminal\\strata-qwen36-qwen3.6-35b-a3b-uncensored-heretic-native-mtp-preserved-q4_k_m.log",
+  "lib_dirs": [
+    "E:\\tools\\cuda_fresh\\cuda_nvcc\\nvcc\\bin"
+  ],
+  "port": 8081,
+  "gpu": 0,
+  "gpus_asked": true,
+  "cuda": 12,
+  "host": "0.0.0.0",
+  "api_key": "sk-gemma-local",
+  "args_written": [
+    "--model",
+    "D:\\AI-Models\\Qwen3.6-35B-A3B-uncensored-heretic-MTP\\Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-Q4_K_M.gguf",
+    "--max-context",
+    "32768",
+    "--expert-profile",
+    "E:\\PolyStrata-data\\packs\\qwen36-qwen3.6-35b-a3b-uncensored-heretic-native-mtp-preserved-q4_k_m\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto",
+    "--tail-skip",
+    "6"
+  ],
+  "vision": {
+    "exe": "E:\\tools\\PolyStrata-main\\terminal\\engine-poly\\strata-vision.exe",
+    "mmproj": "D:\\AI-Models\\mmproj-qwen36-heretic-BF16.gguf",
+    "model": "D:\\AI-Models\\Qwen3.6-35B-A3B-uncensored-heretic-MTP\\Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-Q4_K_M.gguf",
+    "gpu": false,
+    "max_tokens": 8192,
+    "threads": 8
+  },
+  "context": 262144,
+  "reasoning_budget_tokens": 1024
+}
